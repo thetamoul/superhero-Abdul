@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Superhero City Quest — Abdulsalam's ESOL Lesson</title>
+  <meta name="description" content="Interactive Present Simple ESOL lesson: superheroes in NYC, Tokyo, Cairo and Paris." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2048%2048%22%3E%0A%20%20%3Cpolygon%20points=%2224%2C4%2030%2C18%2044%2C18%2032%2C28%2036%2C44%2024%2C34%2012%2C44%2016%2C28%204%2C18%2018%2C18%22%20fill=%22#FFD93D%22%20stroke=%22#0B1D51%22%20stroke-width=%222.5%22%20stroke-linejoin=%22round%22/%3E%0A%20%20%3Ccircle%20cx=%2224%22%20cy=%2224%22%20r=%224%22%20fill=%22#E63946%22%20stroke=%22#0B1D51%22%20stroke-width=%222%22/%3E%0A%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* =====================================================
+   Superhero City Quest — Comic-Book ESOL Lesson
+   ===================================================== */
+
+:root{
+  --ink:        #0B1D51;   /* dark navy */
+  --paper:      #FFF9E6;   /* cream comic paper */
+  --hero-red:   #E63946;
+  --hero-blue:  #1D4ED8;
+  --hero-yellow:#FFD93D;
+  --hero-cyan:  #06B6D4;
+  --pow-pink:   #FF4D8D;
+  --shadow:     0 6px 0 #0B1D51;
+  --shadow-sm:  0 3px 0 #0B1D51;
+  --radius:     18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Fredoka',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,217,61,.25) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(230,57,70,.18) 0, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(29,78,216,.10) 0, transparent 50%);
+  font-size:18px;
+  line-height:1.5;
+}
+
+/* Halftone dot texture overlay */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size:28px 28px;
+  opacity:.04;
+  z-index:0;
+}
+
+/* ============ HEADER ============ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;
+  padding:1rem 2rem;
+  background:var(--ink);
+  color:var(--paper);
+  border-bottom:4px solid var(--hero-yellow);
+  flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:1rem}
+.logo{width:52px;height:52px;filter:drop-shadow(2px 2px 0 #000)}
+.brand-text h1{
+  font-family:'Bangers',cursive;
+  font-size:1.8rem;
+  letter-spacing:2px;
+  color:var(--hero-yellow);
+  text-shadow:2px 2px 0 var(--hero-red);
+}
+.brand-text p{font-size:.9rem;opacity:.9}
+.brand-text strong{color:var(--hero-yellow)}
+
+.timer-box{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--hero-yellow);
+  padding:.4rem .6rem;
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+  color:var(--ink);
+}
+.timer-display{
+  font-family:'Bungee',sans-serif;
+  font-size:1.4rem;min-width:5.5rem;text-align:center;
+}
+.timer-btn,.timer-reset{
+  background:var(--ink);color:var(--hero-yellow);
+  border:none;padding:.4rem .8rem;border-radius:999px;
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  cursor:pointer;font-size:.95rem;
+}
+.timer-reset{padding:.4rem .6rem}
+.timer-btn:hover,.timer-reset:hover{background:var(--hero-red)}
+
+/* ============ SEG NAV ============ */
+.segnav{
+  display:flex;gap:.5rem;padding:1rem 2rem;
+  background:var(--ink);
+  overflow-x:auto;
+  border-bottom:2px solid rgba(255,217,61,.3);
+  position:sticky;top:72px;z-index:40;
+}
+.seg-tab{
+  flex:1;min-width:120px;
+  display:flex;flex-direction:column;align-items:center;gap:.15rem;
+  padding:.7rem 1rem;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  cursor:pointer;transition:transform .15s, background .15s;
+  box-shadow:var(--shadow-sm);
+}
+.seg-tab:hover{transform:translateY(-2px)}
+.seg-tab.active{
+  background:var(--hero-yellow);
+  transform:translateY(-3px);
+  box-shadow:0 6px 0 var(--hero-red);
+}
+.seg-num{font-family:'Bangers',cursive;font-size:1.4rem;color:var(--hero-red)}
+.seg-label{font-size:1rem}
+.seg-time{font-size:.75rem;opacity:.7}
+
+/* ============ MOTTO ============ */
+.motto{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  padding:1.2rem 1rem;
+  background:var(--hero-red);
+  color:var(--paper);
+  font-family:'Bangers',cursive;
+  font-size:clamp(1.3rem,3vw,2rem);
+  letter-spacing:2px;
+  text-shadow:2px 2px 0 var(--ink);
+  border-top:4px solid var(--ink);
+  border-bottom:4px solid var(--ink);
+  position:relative;z-index:5;
+}
+.pow{
+  display:inline-block;
+  background:var(--hero-yellow);color:var(--ink);
+  padding:.2rem .8rem;border:3px solid var(--ink);
+  border-radius:50%;
+  transform:rotate(-8deg);
+  box-shadow:3px 3px 0 var(--ink);
+  font-size:1em;
+}
+.pow:last-of-type{transform:rotate(6deg)}
+
+/* ============ MAIN & SEGMENTS ============ */
+main{
+  max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem;
+  position:relative;z-index:1;
+}
+.segment{display:none;animation:fadeUp .35s ease}
+.segment.active{display:block}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.seg-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:1rem;
+  margin-bottom:1.5rem;padding-bottom:1rem;
+  border-bottom:4px dashed var(--ink);
+}
+.seg-badge{
+  background:var(--hero-blue);color:var(--paper);
+  padding:.3rem .8rem;border-radius:8px;
+  font-size:.9rem;font-weight:600;
+  box-shadow:var(--shadow-sm);
+}
+.seg-head h2{
+  font-family:'Bangers',cursive;
+  font-size:clamp(2rem,5vw,3rem);
+  letter-spacing:2px;
+  color:var(--hero-red);
+  text-shadow:3px 3px 0 var(--ink);
+}
+.seg-duration{
+  margin-left:auto;
+  background:var(--hero-yellow);
+  padding:.3rem .8rem;border-radius:8px;
+  font-weight:600;border:2px solid var(--ink);
+}
+.seg-intro{font-size:1.1rem;margin-bottom:1.5rem;color:var(--ink)}
+
+/* ============ SEGMENT 1: VIDEO ============ */
+.video-wrap{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem;
+}
+.video-col{display:flex;flex-direction:column;gap:.8rem}
+.yt-fallback{
+  align-self:flex-start;
+  background:var(--hero-red);color:var(--paper);
+  text-decoration:none;
+  padding:.6rem 1.1rem;
+  border:3px solid var(--ink);border-radius:10px;
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+}
+.yt-fallback:hover{transform:translateY(-2px)}
+.video-player{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border:4px solid var(--ink);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  background:#000;align-self:start;
+}
+.video-player iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+}
+
+.prompt-stack{display:flex;flex-direction:column;gap:.8rem}
+.prompt-stack h3{
+  font-family:'Bangers',cursive;font-size:1.6rem;
+  color:var(--hero-blue);letter-spacing:1.5px;
+}
+.prompt-card{
+  background:#fff;
+  border:3px solid var(--ink);border-radius:var(--radius);
+  padding:1rem 1.1rem;display:flex;gap:.7rem;align-items:flex-start;
+  box-shadow:var(--shadow-sm);
+}
+.prompt-card .bullet{font-size:1.8rem;line-height:1}
+.prompt-card p{font-size:1.05rem;line-height:1.4}
+.prompt-card.you{background:var(--hero-yellow)}
+.prompt-card.you .big{font-family:'Bangers',cursive;font-size:1.4rem;letter-spacing:1px}
+.prompt-card .ask{font-weight:600;font-size:.95rem;opacity:.8}
+.target-chip{
+  align-self:flex-start;
+  background:var(--hero-blue);color:var(--paper);
+  padding:.5rem 1rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ============ SEGMENT 2: MIME ============ */
+.hero-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-bottom:2rem;
+}
+.hero-card{
+  background:#fff;
+  border:4px solid var(--ink);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .2s;
+}
+.hero-card:hover{transform:translateY(-4px) rotate(-.5deg)}
+.hero-gif{
+  aspect-ratio:16/10;overflow:hidden;
+  border-bottom:4px solid var(--ink);
+  background:#111;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-gif img{width:100%;height:100%;object-fit:cover}
+.hero-meta{padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.hero-meta h3{
+  font-family:'Bangers',cursive;font-size:1.8rem;
+  letter-spacing:1.5px;
+}
+[data-hero="superman"] .hero-meta h3{color:var(--hero-blue)}
+[data-hero="spiderman"] .hero-meta h3{color:var(--hero-red)}
+[data-hero="ironman"]  .hero-meta h3{color:#d97706}
+
+.verb{
+  display:inline-block;align-self:flex-start;
+  background:var(--hero-yellow);padding:.3rem .8rem;
+  border:2px solid var(--ink);border-radius:8px;
+  font-weight:700;font-size:1.1rem;
+  box-shadow:var(--shadow-sm);
+}
+.reveal-btn{
+  background:var(--hero-blue);color:var(--paper);
+  border:3px solid var(--ink);border-radius:10px;
+  padding:.5rem .9rem;font-family:'Fredoka',sans-serif;
+  font-weight:600;cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+  align-self:flex-start;
+}
+.reveal-btn:hover{transform:translateY(-1px)}
+.reveal-btn:active{transform:translateY(1px);box-shadow:none}
+.sentence{
+  background:var(--paper);border:2px dashed var(--ink);
+  padding:.8rem;border-radius:10px;
+  display:flex;flex-direction:column;gap:.3rem;
+}
+.sentence.hidden{display:none}
+.sentence p{font-size:1rem}
+.sentence .q{font-style:normal;color:var(--hero-red);font-weight:600}
+
+.mime-tips{
+  background:#fff;border:3px solid var(--ink);
+  border-radius:var(--radius);padding:1rem 1.2rem;
+  box-shadow:var(--shadow-sm);
+}
+.mime-tips h3{font-family:'Bangers',cursive;font-size:1.3rem;margin-bottom:.5rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  background:var(--hero-cyan);color:var(--ink);
+  padding:.4rem .8rem;border-radius:999px;
+  border:2px solid var(--ink);font-weight:600;
+  box-shadow:2px 2px 0 var(--ink);
+}
+
+/* ============ SEGMENT 3: CITIES ============ */
+.city-tabs{
+  display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;
+}
+.city-tab{
+  background:#fff;color:var(--ink);
+  padding:.6rem 1.2rem;
+  border:3px solid var(--ink);border-radius:999px;
+  font-family:'Fredoka',sans-serif;font-weight:600;
+  font-size:1rem;cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+}
+.city-tab:hover{transform:translateY(-2px)}
+.city-tab.active{background:var(--hero-yellow);box-shadow:0 4px 0 var(--hero-red)}
+
+.city-panel{display:none;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:stretch}
+.city-panel.active{display:grid;animation:fadeUp .3s ease}
+.city-photo{
+  position:relative;
+  border:4px solid var(--ink);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  aspect-ratio:4/3;
+}
+.city-photo img{width:100%;height:100%;object-fit:cover}
+.city-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--ink);color:var(--paper);
+  padding:.4rem .8rem;border-radius:8px;
+  font-weight:600;font-size:.9rem;
+  box-shadow:var(--shadow-sm);
+}
+.city-body{display:flex;flex-direction:column;gap:1rem}
+.city-body h3{
+  font-family:'Bangers',cursive;font-size:2.4rem;
+  color:var(--hero-red);letter-spacing:1.5px;
+  text-shadow:2px 2px 0 var(--ink);
+}
+.target-sentences{
+  background:#fff;border:3px solid var(--ink);
+  border-radius:var(--radius);padding:1rem 1.2rem;
+  display:flex;flex-direction:column;gap:.5rem;
+  box-shadow:var(--shadow-sm);
+}
+.target-sentences p{font-size:1.1rem;line-height:1.4}
+.geo-fact{
+  background:var(--hero-yellow);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  padding:.9rem 1.1rem;
+  display:flex;flex-direction:column;gap:.3rem;
+  box-shadow:var(--shadow-sm);
+}
+.geo-label{
+  font-family:'Bangers',cursive;letter-spacing:1.5px;
+  color:var(--hero-red);font-size:1rem;
+}
+.geo-fact p{font-size:1.05rem}
+.streetview-btn{
+  align-self:flex-start;
+  background:var(--hero-blue);color:var(--paper);
+  text-decoration:none;
+  padding:.7rem 1.2rem;
+  border:3px solid var(--ink);border-radius:10px;
+  font-weight:600;
+  box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+}
+.streetview-btn:hover{transform:translateY(-2px)}
+
+.ask-box{
+  margin-top:2rem;padding:1.2rem 1.5rem;
+  background:var(--hero-red);color:var(--paper);
+  border:4px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.ask-q{font-family:'Bangers',cursive;font-size:1.4rem;letter-spacing:1.5px}
+.ask-a{font-size:1.3rem;font-weight:600}
+
+/* ============ SEGMENT 4: QUIZ ============ */
+.quiz-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;
+}
+.scoreboard{
+  background:var(--ink);color:var(--hero-yellow);
+  padding:.7rem 1.4rem;border-radius:999px;
+  display:inline-flex;align-items:center;gap:.5rem;
+  box-shadow:var(--shadow-sm);
+}
+.score-label{font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;opacity:.9}
+.score-value{font-family:'Bungee',sans-serif;font-size:1.8rem;color:var(--paper)}
+.score-max{font-family:'Bungee',sans-serif;font-size:1.2rem;opacity:.7}
+
+.reset-quiz{
+  background:var(--hero-red);color:var(--paper);
+  border:3px solid var(--ink);border-radius:10px;
+  padding:.5rem .9rem;font-family:'Fredoka',sans-serif;font-weight:600;
+  cursor:pointer;box-shadow:var(--shadow-sm);
+}
+.reset-quiz:hover{transform:translateY(-1px)}
+
+.quiz-stack{display:flex;flex-direction:column;gap:1.5rem}
+.quiz-q{
+  background:#fff;border:4px solid var(--ink);
+  border-radius:var(--radius);padding:1.2rem 1.4rem;
+  box-shadow:var(--shadow);
+}
+.quiz-q h3{
+  font-family:'Bangers',cursive;font-size:1.4rem;
+  letter-spacing:1px;margin-bottom:.2rem;color:var(--hero-blue);
+}
+.quiz-prompt{font-size:1.3rem;margin-bottom:1rem;line-height:1.4}
+.quiz-prompt strong{color:var(--hero-red)}
+.quiz-options{display:flex;flex-wrap:wrap;gap:.7rem}
+.quiz-opt{
+  background:var(--hero-yellow);color:var(--ink);
+  border:3px solid var(--ink);border-radius:12px;
+  padding:.7rem 1.2rem;
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;
+  cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+}
+.quiz-opt:hover:not(:disabled){transform:translateY(-2px)}
+.quiz-opt:disabled{cursor:default;opacity:.85}
+.quiz-opt.correct{background:#22c55e;color:#fff;animation:pop .4s ease}
+.quiz-opt.wrong{background:var(--hero-red);color:#fff}
+@keyframes pop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.1) rotate(-3deg)}
+  100%{transform:scale(1)}
+}
+.quiz-feedback{
+  margin-top:.8rem;padding:.7rem 1rem;
+  border-radius:10px;font-weight:600;
+  display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#dcfce7;border:2px solid #16a34a;color:#15803d}
+.quiz-feedback.no{background:#fee2e2;border:2px solid #dc2626;color:#991b1b}
+
+.quiz-done{
+  margin-top:2rem;padding:2rem;
+  background:var(--hero-yellow);
+  border:4px solid var(--ink);border-radius:var(--radius);
+  text-align:center;box-shadow:var(--shadow);
+}
+.quiz-done.hidden{display:none}
+.quiz-done .big{font-family:'Bangers',cursive;font-size:2rem;letter-spacing:2px;color:var(--hero-red);text-shadow:2px 2px 0 var(--ink)}
+
+/* ============ SEGMENT 5: HOMEWORK ============ */
+.hw-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;
+  margin-bottom:2rem;
+}
+.hw-card{
+  background:#fff;
+  border:4px solid var(--ink);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:.7rem;
+}
+.hw-card.alt{background:var(--hero-cyan)}
+.hw-icon{font-size:3rem;line-height:1}
+.hw-card h3{
+  font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:1.5px;
+  color:var(--hero-red);text-shadow:2px 2px 0 var(--ink);
+}
+.hw-task{font-size:1.1rem}
+.hw-example{list-style:none;padding:.8rem 1rem;background:var(--paper);border:2px dashed var(--ink);border-radius:10px;display:flex;flex-direction:column;gap:.3rem}
+.hw-example li{font-size:1.05rem}
+
+.signoff{
+  text-align:center;padding:2rem;
+  background:var(--hero-red);color:var(--paper);
+  border:4px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.signoff .big{font-family:'Bangers',cursive;font-size:2.5rem;letter-spacing:3px;color:var(--hero-yellow);text-shadow:3px 3px 0 var(--ink);margin-bottom:.5rem}
+
+/* ============ NAV BUTTONS ============ */
+.nav-actions{
+  display:flex;justify-content:space-between;gap:1rem;
+  margin-top:2.5rem;
+}
+.prev-btn,.next-btn{
+  background:var(--ink);color:var(--paper);
+  border:3px solid var(--ink);border-radius:12px;
+  padding:.8rem 1.4rem;
+  font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;
+  cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:transform .1s;
+}
+.next-btn{background:var(--hero-red);margin-left:auto}
+.prev-btn:hover,.next-btn:hover{transform:translateY(-2px)}
+
+/* ============ FOOTER ============ */
+.foot{
+  text-align:center;padding:2rem;
+  background:var(--ink);color:var(--paper);
+  font-size:.9rem;opacity:.9;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .video-wrap,
+  .hero-grid,
+  .city-panel.active,
+  .hw-grid{grid-template-columns:1fr}
+  .hero-grid{gap:1rem}
+  .seg-head{flex-direction:column;align-items:flex-start}
+  .seg-duration{margin-left:0}
+  .brand-text h1{font-size:1.4rem}
+}
+@media (max-width:600px){
+  .topbar{padding:.8rem 1rem;gap:.8rem}
+  .segnav{padding:.8rem 1rem;top:120px}
+  .seg-tab{min-width:80px;padding:.5rem .6rem}
+  .seg-label{font-size:.85rem}
+  .seg-time{font-size:.7rem}
+  main{padding:1.2rem 1rem 3rem}
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-label="Superhero City Quest">
+        <polygon points="24,4 30,18 44,18 32,28 36,44 24,34 12,44 16,28 4,18 18,18" fill="#FFD93D" stroke="#0B1D51" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="24" cy="24" r="4" fill="#E63946" stroke="#0B1D51" stroke-width="2"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Superhero City Quest</h1>
+        <p>Student: <strong>Abdulsalam</strong> · Wed 22 Apr 2026 · 6:00–7:00 PM</p>
+      </div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <button class="timer-btn" id="timerBtn" aria-label="Start or pause timer">▶ Start</button>
+      <div class="timer-display" id="timerDisplay">60:00</div>
+      <button class="timer-reset" id="timerReset" aria-label="Reset timer">↺</button>
+    </div>
+  </header>
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="segnav" aria-label="Lesson segments">
+    <button class="seg-tab active" data-target="seg1"><span class="seg-num">1</span><span class="seg-label">Video</span><span class="seg-time">5 min</span></button>
+    <button class="seg-tab" data-target="seg2"><span class="seg-num">2</span><span class="seg-label">Mime</span><span class="seg-time">15 min</span></button>
+    <button class="seg-tab" data-target="seg3"><span class="seg-num">3</span><span class="seg-label">Cities</span><span class="seg-time">20 min</span></button>
+    <button class="seg-tab" data-target="seg4"><span class="seg-num">4</span><span class="seg-label">Quiz</span><span class="seg-time">15 min</span></button>
+    <button class="seg-tab" data-target="seg5"><span class="seg-num">5</span><span class="seg-label">Homework</span><span class="seg-time">5 min</span></button>
+  </nav>
+
+  <!-- ===================== MOTTO STRIP ===================== -->
+  <div class="motto">
+    <span class="pow">POW!</span>
+    <span class="motto-text">What does the superhero do?</span>
+    <span class="pow">ZAP!</span>
+  </div>
+
+  <main>
+
+    <!-- ================ SEGMENT 1: VIDEO ================ -->
+    <section class="segment active" id="seg1">
+      <div class="seg-head">
+        <span class="seg-badge">Segment 1</span>
+        <h2>Video Wake-Up</h2>
+        <span class="seg-duration">⏱ 5 minutes</span>
+      </div>
+
+      <div class="video-wrap">
+        <div class="video-col">
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube.com/embed/dGuR0U2lE0E?rel=0&modestbranding=1"
+              title="Superman routine"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <a class="yt-fallback" href="https://www.youtube.com/watch?v=dGuR0U2lE0E" target="_blank" rel="noopener">
+            ▶ Open video on YouTube
+          </a>
+        </div>
+
+        <aside class="prompt-stack">
+          <h3>Pause &amp; Say</h3>
+          <div class="prompt-card">
+            <span class="bullet">🌅</span>
+            <p>Superman <strong>wakes up</strong>.</p>
+            <p>Superman <strong>eats</strong> breakfast.</p>
+          </div>
+          <div class="prompt-card">
+            <span class="bullet">🦸</span>
+            <p>Superman <strong>flies</strong>!</p>
+            <p>He <strong>saves</strong> people.</p>
+          </div>
+          <div class="prompt-card you">
+            <span class="bullet">👉</span>
+            <p class="ask">Ask Abdulsalam:</p>
+            <p class="big">"What do <strong>you</strong> do every morning?"</p>
+          </div>
+          <div class="target-chip">Target: I / He / She + verb</div>
+        </aside>
+      </div>
+
+      <div class="nav-actions">
+        <button class="next-btn" data-next="seg2">Next: Mime Battle →</button>
+      </div>
+    </section>
+
+    <!-- ================ SEGMENT 2: MIME ================ -->
+    <section class="segment" id="seg2">
+      <div class="seg-head">
+        <span class="seg-badge">Segment 2</span>
+        <h2>Hero Mime Battle</h2>
+        <span class="seg-duration">⏱ 15 minutes</span>
+      </div>
+
+      <p class="seg-intro">Mime silently on camera. Abdulsalam guesses. Swap &amp; repeat.</p>
+
+      <div class="hero-grid">
+        <article class="hero-card" data-hero="superman">
+          <div class="hero-gif">
+            <img src="https://media.tenor.com/q2XIZRZqA8EAAAAM/superman-fly.gif" alt="Superman flying" />
+          </div>
+          <div class="hero-meta">
+            <h3>Superman</h3>
+            <p class="verb">flies</p>
+            <button class="reveal-btn">Show sentence</button>
+            <div class="sentence hidden">
+              <p>"Superman <strong>flies</strong> every day."</p>
+              <p class="q">Q: "Does he fly?" → "Yes, he flies!"</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-card" data-hero="spiderman">
+          <div class="hero-gif">
+            <img src="https://media.tenor.com/38euDfck6BsAAAAM/spider-man-2.gif" alt="Spider-Man swinging" />
+          </div>
+          <div class="hero-meta">
+            <h3>Spider-Man</h3>
+            <p class="verb">swings</p>
+            <button class="reveal-btn">Show sentence</button>
+            <div class="sentence hidden">
+              <p>"Spider-Man <strong>swings</strong> every day."</p>
+              <p class="q">Q: "Does he fly?" → "No, he swings!"</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-card" data-hero="ironman">
+          <div class="hero-gif">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyeDZyejVhdjl5eTM5YjZubDNuOHdocTZtd3htM2Q3eG1sYWR6YWthciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3cWrAY4RyMwdvviVTS/giphy.gif" alt="Iron Man flying and blasting" />
+          </div>
+          <div class="hero-meta">
+            <h3>Iron Man</h3>
+            <p class="verb">blasts</p>
+            <button class="reveal-btn">Show sentence</button>
+            <div class="sentence hidden">
+              <p>"Iron Man <strong>blasts</strong> bad guys."</p>
+              <p class="q">Q: "Does he swing?" → "No, he blasts!"</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mime-tips">
+        <h3>Mime Ideas</h3>
+        <div class="chip-row">
+          <span class="chip">🦅 Fly</span>
+          <span class="chip">🕸️ Swing</span>
+          <span class="chip">💥 Blast</span>
+          <span class="chip">🏃 Run</span>
+          <span class="chip">💪 Punch</span>
+          <span class="chip">🦘 Jump</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="prev-btn" data-prev="seg1">← Back</button>
+        <button class="next-btn" data-next="seg3">Next: Cities →</button>
+      </div>
+    </section>
+
+    <!-- ================ SEGMENT 3: CITIES ================ -->
+    <section class="segment" id="seg3">
+      <div class="seg-head">
+        <span class="seg-badge">Segment 3</span>
+        <h2>Superhero Cities</h2>
+        <span class="seg-duration">⏱ 20 minutes</span>
+      </div>
+
+      <p class="seg-intro">Click a city. Look at the photo. Build sentences together. Open Street View for a tour.</p>
+
+      <div class="city-tabs">
+        <button class="city-tab active" data-city="nyc">🗽 NYC</button>
+        <button class="city-tab" data-city="tokyo">🗼 Tokyo</button>
+        <button class="city-tab" data-city="cairo">🐪 Cairo</button>
+        <button class="city-tab" data-city="paris">🥖 Paris</button>
+      </div>
+
+      <!-- NYC -->
+      <article class="city-panel active" id="city-nyc">
+        <div class="city-photo">
+          <img src="https://cdn.britannica.com/66/154566-050-36E73C15/Times-Square-New-York-City.jpg" alt="Times Square, New York City" />
+          <span class="city-badge">NYC · USA · America</span>
+        </div>
+        <div class="city-body">
+          <h3>New York City</h3>
+          <div class="target-sentences">
+            <p>🕸️ "Spider-Man <strong>swings</strong> in NYC."</p>
+            <p>🦸 "He <strong>saves</strong> people every day."</p>
+          </div>
+          <div class="geo-fact">
+            <span class="geo-label">Geo fact</span>
+            <p>NYC is in <strong>America</strong>. Big buildings!</p>
+          </div>
+          <a class="streetview-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/@40.7580,-73.9855,3a,75y,0h,90t/data=!3m7!1e1!3m5!1sAF1QipPcVfQoxgNIJN8jQmFBkdNmQzJbD8MZ4CnXw8kL!2e10!3e11!7i11264!8i5632">
+            🗺 Open Street View
+          </a>
+        </div>
+      </article>
+
+      <!-- TOKYO -->
+      <article class="city-panel" id="city-tokyo">
+        <div class="city-photo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/1280px-Shibuya_Crossing%2C_Aerial.jpg" alt="Shibuya Crossing, Tokyo" />
+          <span class="city-badge">Tokyo · Japan · Asia</span>
+        </div>
+        <div class="city-body">
+          <h3>Tokyo</h3>
+          <div class="target-sentences">
+            <p>🏃 "Heroes <strong>run</strong> fast in Tokyo."</p>
+            <p>🤖 "They <strong>fight</strong> robots."</p>
+            <p>💥 "Iron Man <strong>flies</strong> over Tokyo every night."</p>
+          </div>
+          <div class="geo-fact">
+            <span class="geo-label">Geo fact</span>
+            <p>Tokyo is in <strong>Japan</strong>. Many people cross!</p>
+          </div>
+          <a class="streetview-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/@35.6595,139.7005,3a,75y,0h,90t/data=!3m6!1e1!3m4!1sAF1QipN!2e0!7i13312!8i6656">
+            🗺 Open Street View
+          </a>
+        </div>
+      </article>
+
+      <!-- CAIRO -->
+      <article class="city-panel" id="city-cairo">
+        <div class="city-photo">
+          <img src="https://cdn.britannica.com/39/155939-159-C83534D3/Pyramids-Giza-Cairo-Egypt.jpg" alt="Pyramids of Giza, Cairo" />
+          <span class="city-badge">Cairo · Egypt · Africa</span>
+        </div>
+        <div class="city-body">
+          <h3>Cairo</h3>
+          <div class="target-sentences">
+            <p>🧗 "Heroes <strong>climb</strong> pyramids."</p>
+            <p>🐪 "Camels <strong>walk</strong> slow."</p>
+          </div>
+          <div class="geo-fact">
+            <span class="geo-label">Geo fact</span>
+            <p>Cairo is in <strong>Africa</strong>. Pyramids are old!</p>
+          </div>
+          <a class="streetview-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/@29.9773,31.1325,3a,75y,0h,90t">
+            🗺 Open Street View
+          </a>
+        </div>
+      </article>
+
+      <!-- PARIS -->
+      <article class="city-panel" id="city-paris">
+        <div class="city-photo">
+          <img src="https://cdn.britannica.com/31/255531-050-B7E07090/eiffel-tower-paris-france-champ-de-mars-view.jpg" alt="Eiffel Tower, Paris" />
+          <span class="city-badge">Paris · France · Europe</span>
+        </div>
+        <div class="city-body">
+          <h3>Paris</h3>
+          <div class="target-sentences">
+            <p>🦘 "Superheroes <strong>jump</strong> the Eiffel Tower."</p>
+            <p>📸 "Tourists <strong>take</strong> photos."</p>
+          </div>
+          <div class="geo-fact">
+            <span class="geo-label">Geo fact</span>
+            <p>Paris is in <strong>Europe</strong>. Eiffel Tower is tall!</p>
+          </div>
+          <a class="streetview-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/@48.8584,2.2945,3a,75y,0h,90t">
+            🗺 Open Street View
+          </a>
+        </div>
+      </article>
+
+      <div class="ask-box">
+        <p class="ask-q">Ask:</p>
+        <p class="ask-a">"What does the hero do here?"</p>
+      </div>
+
+      <div class="nav-actions">
+        <button class="prev-btn" data-prev="seg2">← Back</button>
+        <button class="next-btn" data-next="seg4">Next: Power Quiz →</button>
+      </div>
+    </section>
+
+    <!-- ================ SEGMENT 4: QUIZ ================ -->
+    <section class="segment" id="seg4">
+      <div class="seg-head">
+        <span class="seg-badge">Segment 4</span>
+        <h2>Power Quiz Game</h2>
+        <span class="seg-duration">⏱ 15 minutes</span>
+      </div>
+
+      <div class="quiz-topbar">
+        <div class="scoreboard">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="scoreValue">0</span>
+          <span class="score-max">/ <span id="scoreMax">5</span></span>
+        </div>
+        <button class="reset-quiz" id="resetQuiz">↺ Reset quiz</button>
+      </div>
+
+      <div class="quiz-stack" id="quizStack">
+        <!-- questions injected by JS -->
+      </div>
+
+      <div class="quiz-done hidden" id="quizDone">
+        <p class="pow big">🎉 AMAZING HERO WORK! 🎉</p>
+        <p>Final score: <strong><span id="finalScore">0</span> / <span id="finalMax">5</span></strong></p>
+      </div>
+
+      <div class="nav-actions">
+        <button class="prev-btn" data-prev="seg3">← Back</button>
+        <button class="next-btn" data-next="seg5">Next: Homework →</button>
+      </div>
+    </section>
+
+    <!-- ================ SEGMENT 5: HOMEWORK ================ -->
+    <section class="segment" id="seg5">
+      <div class="seg-head">
+        <span class="seg-badge">Segment 5</span>
+        <h2>Hero Homework &amp; Wrap</h2>
+        <span class="seg-duration">⏱ 5 minutes</span>
+      </div>
+
+      <p class="seg-intro">Pick one. Bring it Wednesday.</p>
+
+      <div class="hw-grid">
+        <article class="hw-card">
+          <div class="hw-icon">🎨</div>
+          <h3>Option 1 — Draw</h3>
+          <p class="hw-task">Draw <strong>your</strong> superhero.</p>
+          <p class="hw-task">Write 3 sentences:</p>
+          <ul class="hw-example">
+            <li>"My hero <strong>flies</strong>."</li>
+            <li>"He <strong>saves</strong> people."</li>
+            <li>"He <strong>lives</strong> in London."</li>
+          </ul>
+        </article>
+
+        <article class="hw-card alt">
+          <div class="hw-icon">📺</div>
+          <h3>Option 2 — Watch</h3>
+          <p class="hw-task">Watch <strong>1 minute</strong> of an English cartoon.</p>
+          <p class="hw-task">Write 2 sentences:</p>
+          <ul class="hw-example">
+            <li>"He <strong>_____</strong>."</li>
+            <li>"She <strong>_____</strong>."</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="signoff">
+        <p class="pow big">GREAT HERO WORK!</p>
+        <p>See you Wednesday, Abdulsalam. 👋</p>
+      </div>
+
+      <div class="nav-actions">
+        <button class="prev-btn" data-prev="seg4">← Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Superhero City Quest · ESOL Present Simple · Pre-entry level</p>
+  </footer>
+
+  <script>
+/* =====================================================
+   Superhero City Quest — interactivity
+   ===================================================== */
+
+/* ---------- Segment navigation ---------- */
+const segTabs = document.querySelectorAll('.seg-tab');
+const segments = document.querySelectorAll('.segment');
+
+function showSegment(id){
+  segments.forEach(s => s.classList.toggle('active', s.id === id));
+  segTabs.forEach(t => t.classList.toggle('active', t.dataset.target === id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+segTabs.forEach(tab => {
+  tab.addEventListener('click', () => showSegment(tab.dataset.target));
+});
+
+document.querySelectorAll('.next-btn').forEach(b =>
+  b.addEventListener('click', () => showSegment(b.dataset.next))
+);
+document.querySelectorAll('.prev-btn').forEach(b =>
+  b.addEventListener('click', () => showSegment(b.dataset.prev))
+);
+
+/* ---------- Countdown Timer (60 min) ---------- */
+const TOTAL_SECONDS = 60 * 60;
+let secondsLeft = TOTAL_SECONDS;
+let tickId = null;
+
+const timerDisplay = document.getElementById('timerDisplay');
+const timerBtn = document.getElementById('timerBtn');
+const timerReset = document.getElementById('timerReset');
+
+function fmt(s){
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const ss = (s%60).toString().padStart(2,'0');
+  return `${m}:${ss}`;
+}
+function render(){ timerDisplay.textContent = fmt(secondsLeft); }
+function start(){
+  if (tickId) return;
+  tickId = setInterval(() => {
+    if (secondsLeft <= 0){ stop(); return; }
+    secondsLeft--;
+    render();
+  }, 1000);
+  timerBtn.textContent = '⏸ Pause';
+}
+function stop(){
+  clearInterval(tickId); tickId = null;
+  timerBtn.textContent = '▶ Start';
+}
+timerBtn.addEventListener('click', () => tickId ? stop() : start());
+timerReset.addEventListener('click', () => {
+  stop(); secondsLeft = TOTAL_SECONDS; render();
+});
+render();
+
+/* ---------- Mime reveal buttons ---------- */
+document.querySelectorAll('.reveal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const sentence = btn.nextElementSibling;
+    const isHidden = sentence.classList.toggle('hidden');
+    btn.textContent = isHidden ? 'Show sentence' : 'Hide sentence';
+  });
+});
+
+/* ---------- City tabs ---------- */
+const cityTabs = document.querySelectorAll('.city-tab');
+const cityPanels = document.querySelectorAll('.city-panel');
+cityTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.city;
+    cityTabs.forEach(t => t.classList.toggle('active', t === tab));
+    cityPanels.forEach(p => p.classList.toggle('active', p.id === `city-${key}`));
+  });
+});
+
+/* ---------- Quiz ---------- */
+const questions = [
+  {
+    title: 'Q1',
+    prompt: 'Superman ___ every day.',
+    options: [
+      {text:'flies', correct:true, tip:'Yes! Superman flies.'},
+      {text:'swims', correct:false, tip:'No — Superman flies.'},
+      {text:'walks', correct:false, tip:'No — Superman flies.'},
+    ]
+  },
+  {
+    title: 'Q2',
+    prompt: 'Does Spider-Man eat pizza?',
+    options: [
+      {text:'No, he swings!', correct:true, tip:'Right — he swings.'},
+      {text:'Yes, he flies.', correct:false, tip:'No — he swings.'},
+    ]
+  },
+  {
+    title: 'Q3',
+    prompt: 'Iron Man fights ___.',
+    options: [
+      {text:'robots', correct:true, tip:'Yes — Iron Man fights robots.'},
+      {text:'bad guys', correct:true, tip:'Yes — bad guys too! Both are correct.'},
+      {text:'cats', correct:false, tip:'No, not cats.'},
+    ]
+  },
+  {
+    title: 'Q4',
+    prompt: 'What do heroes do in Paris?',
+    options: [
+      {text:'jump', correct:true, tip:'Yes — they jump the Eiffel Tower.'},
+      {text:'sleep', correct:false, tip:'No — they jump.'},
+      {text:'eat', correct:false, tip:'No — they jump.'},
+    ]
+  },
+  {
+    title: 'Bonus',
+    prompt: 'What do YOU do every day?',
+    options: [
+      {text:'I study English', correct:true, tip:'Amazing hero student!'},
+      {text:'I walk', correct:true, tip:'Great sentence!'},
+      {text:'I eat breakfast', correct:true, tip:'Great sentence!'},
+    ]
+  }
+];
+
+const quizStack = document.getElementById('quizStack');
+const scoreValue = document.getElementById('scoreValue');
+const scoreMax = document.getElementById('scoreMax');
+const quizDone = document.getElementById('quizDone');
+const finalScore = document.getElementById('finalScore');
+const finalMax = document.getElementById('finalMax');
+const resetQuizBtn = document.getElementById('resetQuiz');
+
+let score = 0;
+let answered = new Set();
+
+function buildQuiz(){
+  quizStack.innerHTML = '';
+  score = 0;
+  answered = new Set();
+  scoreValue.textContent = '0';
+  scoreMax.textContent = questions.length;
+  finalMax.textContent = questions.length;
+  quizDone.classList.add('hidden');
+
+  questions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-q';
+    card.innerHTML = `
+      <h3>${q.title}</h3>
+      <p class="quiz-prompt">${q.prompt}</p>
+      <div class="quiz-options"></div>
+      <div class="quiz-feedback"></div>
+    `;
+    const optsEl = card.querySelector('.quiz-options');
+    const fb = card.querySelector('.quiz-feedback');
+
+    q.options.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'quiz-opt';
+      b.textContent = opt.text;
+      b.addEventListener('click', () => {
+        if (answered.has(idx)) return;
+        answered.add(idx);
+
+        optsEl.querySelectorAll('.quiz-opt').forEach(o => o.disabled = true);
+        b.classList.add(opt.correct ? 'correct' : 'wrong');
+
+        if (opt.correct){
+          score++;
+          scoreValue.textContent = score;
+          fb.className = 'quiz-feedback ok show';
+          fb.textContent = '✅ ' + opt.tip;
+        } else {
+          fb.className = 'quiz-feedback no show';
+          fb.textContent = '❌ ' + opt.tip;
+        }
+
+        if (answered.size === questions.length){
+          finalScore.textContent = score;
+          quizDone.classList.remove('hidden');
+        }
+      });
+      optsEl.appendChild(b);
+    });
+
+    quizStack.appendChild(card);
+  });
+}
+
+resetQuizBtn.addEventListener('click', buildQuiz);
+buildQuiz();
+
+</script>
+</body>
+</html>
